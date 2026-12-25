@@ -1,0 +1,55 @@
+
+# Java compiled files
+*.class
+
+# Maven build output
+target/
+
+# Gradle (if ever used)
+.gradle/
+build/
+
+# Java packages and archives
+*.jar
+*.war
+*.ear
+
+# IDE settings
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# macOS and Windows
+.DS_Store
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Test output
+test-output/
+coverage/
+
