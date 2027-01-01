@@ -53,3 +53,19 @@ logs/
 test-output/
 coverage/
 
+# Maven build output
+target/
+
+# Compiled Java files
+*.class
+
+# IDE configuration
+.idea/
+*.iml
+.vscode/
+
+# macOS files
+.DS_Store
+
+# Environment variables and secrets
+.env
