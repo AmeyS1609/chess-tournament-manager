@@ -43,6 +43,7 @@ public class Tournament{
         if(totalRounds<=0){
             throw new IllegalArgumentException("Invalid number of Rounds");
         }
+        this.totalRounds=totalRounds;
     }
 
     public void registerPlayer(Player player){
