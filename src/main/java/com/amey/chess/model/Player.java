@@ -3,8 +3,8 @@ package com.amey.chess.model;
 import java.util.Objects;
 
 public class Player{
-    private int id;
-    private String name;
+    private final int id;
+    private final String name;
     private int rating;
 
     public Player(int id, String name, int rating){
@@ -33,7 +33,7 @@ public class Player{
 
     public void setRating(int rating){
         if(rating<0){
-            throw new IllegalArgumentException("Invalid id or rating!");
+            throw new IllegalArgumentException("Invalid rating!");
         }
         this.rating=rating;
     }
@@ -43,7 +43,7 @@ public class Player{
         if(this==obj) return true;
         if(!(obj instanceof Player)) return false;
         Player p = (Player) obj;
-        return Objects.equals(p.id, this.id);
+        return p.id==this.id;
     }
 
     @Override
