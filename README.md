@@ -107,3 +107,130 @@ chess-tournament-manager/
 
 ### Clone the Repository
 
+```bash
+git clone https://github.com/AmeyS1609/chess-tournament-manager.git
+cd chess-tournament-manager
+```
+
+### Compile
+
+```bash
+mvn clean compile
+```
+
+### Run Automated Tests
+
+```bash
+mvn clean test
+```
+
+### Build the JAR
+
+```bash
+mvn clean package
+```
+
+The generated build artifacts are available in the target directory.
+
+The project currently provides foundational domain classes and does not yet include an executable application or REST API.
+
+## Automated Testing
+
+| Test Class | Tests Passed |
+|---|---:|
+| PlayerTest | 9 |
+| TournamentTest | 13 |
+| MatchTest | 11 |
+| MatchResultTest | 1 |
+| RoundTest | 10 |
+| RepositoryTest | 17 |
+| PairingStrategyTest | 1 |
+| **Total** | **62** |
+
+Latest verified test results:
+
+```text
+Tests run: 62
+Failures: 0
+Errors: 0
+Skipped: 0
+
+BUILD SUCCESS
+```
+
+The test suite verifies constructor validation, equality and hashing, collection protection, duplicate prevention, repository operations, result management and state preservation after invalid operations.
+
+Detailed test reports are generated in target/surefire-reports/.
+
+## Development Roadmap
+
+### Phase 1 — Core Foundation
+- [x] Player domain model
+- [x] Tournament domain model
+- [x] Round and Match domain models
+- [x] Type-safe match results
+- [x] PairingStrategy interface
+- [x] Generic in-memory repository
+- [x] Automated unit testing
+
+### Phase 2 — Tournament Engine
+- [ ] Swiss pairing algorithm
+- [ ] Round-robin pairing algorithm
+- [ ] Bye allocation
+- [ ] Rematch prevention
+- [ ] Automatic standings calculation
+- [ ] Observer and State design patterns
+- [ ] Tournament lifecycle management
+- [ ] Round configuration validation against completed rounds
+- [ ] Thread-safe result submission
+
+### Phase 3 — Backend Development
+- [ ] Spring Boot REST API
+- [ ] PostgreSQL integration
+- [ ] Spring Data JPA
+- [ ] Flyway database migrations
+- [ ] Transaction management
+- [ ] Optimistic locking and idempotency
+- [ ] Authentication and authorization
+- [ ] JWT-based security
+
+### Phase 4 — Production Engineering
+- [ ] Docker and Docker Compose
+- [ ] Integration and property-based testing
+- [ ] GitHub Actions CI/CD
+- [ ] Code coverage reporting
+- [ ] API documentation
+- [ ] Logging and application metrics
+- [ ] Pagination and database optimization
+- [ ] Cloud deployment and load testing
+- [ ] Live standings through Server-Sent Events
+- [ ] Kubernetes deployment
+- [ ] JavaFX interface
+- [ ] Real-world tournament testing
+
+## Development Workflow
+
+The project follows a feature-based Git workflow:
+
+1. Create a dedicated feature branch.
+2. Implement and validate changes.
+3. Make descriptive commits.
+4. Open and review a pull request.
+5. Merge verified changes into main.
+6. Remove completed feature branches.
+
+## Known Development Limitations
+
+- Repository data is currently stored in memory and is not persistent.
+- Concrete pairing algorithms are not yet implemented.
+- Tournament lifecycle and concurrency rules remain under development.
+- The current test suite is consolidated into one source file. Maven executes all tests successfully, while VS Code test discovery and execution require further configuration.
+- Code coverage has not yet been measured.
+
+## Author
+
+**Amey Sirdeshpande**
+
+Computer Science — San José State University
+
+GitHub: https://github.com/AmeyS1609
