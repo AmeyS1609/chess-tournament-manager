@@ -1,149 +1,109 @@
-
 # Chess Tournament Manager
 
-A Java-based chess tournament management system
-designed to organize tournaments, manage players,
-generate pairings, record results, and maintain
-accurate standings.
+A Java-based chess tournament management system designed to support player registration, tournament organization, automated pairings, match result management and live standings.
 
-## Project Status
+The project is being developed incrementally with an emphasis on object-oriented design, software engineering best practices, automated testing and backend development.
 
-In development — Winter Break 2026–2027
+## Current Status
 
-## Overview
+**Phase 1: Core Domain Models and In-Memory Storage**
 
-The goal of this project is to build a reliable,
-testable, and maintainable chess tournament
-management application.
+- Seven production Java components implemented.
+- 62 automated unit tests passing.
+- Java 21 and Maven build verified.
+- Feature-based Git workflow with pull requests.
 
-It begins as a Java domain model and gradually
-evolves into a production-style backend using
-Spring Boot, PostgreSQL, and modern software
-engineering practices.
+## Features Implemented
 
-## Planned Features
+### Player Management
+- Player registration details, including ID, name and rating.
+- Immutable player identity.
+- Validated rating updates.
+- Consistent equality and hashing.
 
 ### Tournament Management
-- Register players and create tournaments
-- Manage rounds and chess matches
-- Track tournament lifecycle and results
-- Calculate scores and standings
+- Tournament creation and configuration.
+- Player registration and removal.
+- Duplicate player prevention.
+- Configurable number of rounds.
+- Protected internal player collections.
 
-### Pairing Systems
-- Simplified Swiss-system pairing
-- Round-robin pairing
-- Prevent repeat pairings where possible
-- Handle byes fairly
+### Match Management
+- White and black player assignments.
+- Prevention of self-pairing.
+- Type-safe match results using enums.
+- Support for wins, draws, forfeits and pending results.
 
-### Backend API
-- REST endpoints for players and tournaments
-- Request validation and structured errors
-- DTOs and layered architecture
-- Pagination and filtering
-- OpenAPI documentation
+### Round Management
+- Match registration and removal.
+- Duplicate match prevention.
+- Immutable round numbers.
+- Protected internal match collections.
 
-### Database
-- PostgreSQL persistence
-- JPA and Hibernate
-- Flyway schema migrations
-- Database transactions and indexing
-- Optimistic locking and idempotency
+### Pairing Abstraction
+- Common PairingStrategy interface.
+- Foundation for interchangeable pairing algorithms.
 
-### Security and Reliability
-- Organizer and player authentication
-- Role-based authorization
-- JWT-based security
-- Concurrency and integration tests
-- Health checks, logging, and metrics
+### Generic Repository
+- In-memory storage using HashMap.
+- Generic, reusable CRUD operations.
+- Entity existence checks and counting.
+- Input validation and duplicate ID prevention.
+- Unmodifiable collection snapshots.
 
-### Deployment
-- Docker and Docker Compose
-- GitHub Actions CI
-- API deployment
-- Load testing using k6
-- Kubernetes fundamentals
+## Technology Stack
 
-### Additional Features
-- Live standings using server-sent events
-- JavaFX desktop client
-- Tournament reporting and documentation
+| Technology | Purpose |
+|---|---|
+| Java 21 | Core application development |
+| Apache Maven | Build and dependency management |
+| JUnit 5 | Automated unit testing |
+| Maven Surefire | Test execution |
+| Git and GitHub | Version control and collaboration |
 
-## Planned Technology Stack
+## Project Structure
 
-- Java 21
-- Apache Maven
-- Spring Boot
-- PostgreSQL
-- Spring Data JPA / Hibernate
-- Flyway
-- Spring Security
-- JUnit 5
-- Testcontainers
-- Docker
-- GitHub Actions
-- JavaFX
+```text
+chess-tournament-manager/
+├── src/
+│   ├── main/
+│   │   └── java/com/amey/chess/
+│   │       ├── model/
+│   │       │   ├── Player.java
+│   │       │   ├── Tournament.java
+│   │       │   ├── Match.java
+│   │       │   ├── MatchResult.java
+│   │       │   └── Round.java
+│   │       ├── strategy/
+│   │       │   └── PairingStrategy.java
+│   │       └── repository/
+│   │           └── Repository.java
+│   └── test/
+│       └── java/com/amey/chess/
+│           └── Day1Test.java
+├── pom.xml
+├── .gitignore
+└── README.md
+```
 
-Dependencies will be introduced progressively.
+## Software Engineering Principles
+
+- Encapsulation and protection of internal state.
+- Composition and interface-based design.
+- Generics and compile-time type safety.
+- Immutable entity identities.
+- Defensive collection snapshots.
+- Consistent equals() and hashCode() contracts.
+- Input validation and exception handling.
+- Separation of domain models, pairing strategies and storage.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Java Development Kit 21
-- Apache Maven 3
+- JDK 21
+- Apache Maven
+- Git
 
-Check your installation:
-
-```bash
-java -version
-javac -version
-mvn -version
-```
-
-The initial Java project structure and Maven
-configuration will be added during development.
-
-## Development Roadmap
-
-- [ ] Initial Java Hello World
-- [ ] Maven project configuration
-- [ ] Player, Tournament, Round, Match classes
-- [ ] Generic in-memory repository
-- [ ] Swiss and round-robin pairing
-- [ ] JUnit tests
-- [ ] SOLID and design patterns
-- [ ] Concurrency correctness
-- [ ] Spring Boot REST API
-- [ ] PostgreSQL and JPA
-- [ ] Authentication and authorization
-- [ ] Docker Compose setup
-- [ ] GitHub Actions CI
-- [ ] Monitoring and API documentation
-- [ ] Deployment and load testing
-- [ ] Live standings
-- [ ] JavaFX client
-- [ ] Final documentation and v1.0 release
-
-## Engineering Goals
-
-This project emphasizes:
-
-1. Object-oriented design and SOLID principles.
-2. Clean architecture and separation of concerns.
-3. Correct tournament and pairing algorithms.
-4. Robust testing and concurrency handling.
-5. Database integrity and reliable transactions.
-6. Secure API development.
-7. Performance measurement and optimization.
-8. Professional Git workflows and documentation.
-
-## Important Note
-
-The Swiss pairing implementation is intended to
-be a simplified educational pairing system,
-not an officially FIDE-certified pairing engine.
-
-## Author
-
-Amey Sirdeshpande
+### Clone the Repository
 
